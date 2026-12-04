@@ -10,7 +10,7 @@ The package is published as `laputa-ptytest`; the library target is named
 
 ```toml
 [dev-dependencies]
-laputa-ptytest = "0.4"
+laputa-ptytest = "0.5"
 ```
 
 ## Use in a test
