@@ -576,7 +576,7 @@ unsafe fn child_exec(master: RawFd, slave: RawFd, error_fd: RawFd, prepared: &Pr
 }
 
 unsafe fn close_inherited_descriptors(error_fd: RawFd) {
-    #[cfg(any(target_os = "macos", all(target_os = "linux", target_env = "gnu")))]
+    #[cfg(any(target_os = "macos", target_os = "linux"))]
     if unsafe { close_inherited_descriptors_fast(error_fd) } {
         return;
     }
@@ -585,11 +585,11 @@ unsafe fn close_inherited_descriptors(error_fd: RawFd) {
     }
 }
 
-#[cfg(any(target_os = "macos", all(target_os = "linux", target_env = "gnu")))]
+#[cfg(any(target_os = "macos", target_os = "linux"))]
 unsafe fn close_inherited_descriptors_fast(error_fd: RawFd) -> bool {
     #[cfg(target_os = "macos")]
     return unsafe { close_listed_descriptors(error_fd) };
-    #[cfg(all(target_os = "linux", target_env = "gnu"))]
+    #[cfg(target_os = "linux")]
     return unsafe { close_range_except(error_fd) };
 }
 
@@ -623,17 +623,23 @@ unsafe fn close_listed_descriptors(error_fd: RawFd) -> bool {
     true
 }
 
-#[cfg(all(target_os = "linux", target_env = "gnu"))]
+/// musl's `libc` bindings have no `close_range` wrapper, so call the syscall.
+#[cfg(target_os = "linux")]
+unsafe fn close_range(first: libc::c_uint, last: libc::c_uint) -> libc::c_long {
+    unsafe { libc::syscall(libc::SYS_close_range, first, last, 0 as libc::c_uint) }
+}
+
+#[cfg(target_os = "linux")]
 unsafe fn close_range_except(error_fd: RawFd) -> bool {
     let lowest = (libc::STDERR_FILENO + 1) as libc::c_uint;
     let Ok(error_fd) = libc::c_uint::try_from(error_fd) else {
         return false;
     };
-    if error_fd > lowest && unsafe { libc::close_range(lowest, error_fd - 1, 0) } != 0 {
+    if error_fd > lowest && unsafe { close_range(lowest, error_fd - 1) } != 0 {
         return false;
     }
     if error_fd < libc::c_uint::MAX
-        && unsafe { libc::close_range(error_fd + 1, libc::c_uint::MAX, 0) } != 0
+        && unsafe { close_range(error_fd + 1, libc::c_uint::MAX) } != 0
     {
         return false;
     }
