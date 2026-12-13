@@ -31,17 +31,17 @@ jobs:
       matrix:
         os: [ubuntu-26.04-arm, xcode-27]
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       # rust-toolchain.toml pins the toolchain; this installs it.
       - run: rustup show active-toolchain
-      - uses: laputa-systems/buildlib/setup@2da717c9157b9312f88972fd944c1f1f2a59d6af # v0.10.0
+      - uses: laputa-systems/buildlib/setup@v0.15.0
         with:
           tools: kache
           lock: .github/tools.lock.json
       - id: repomod-kache
-        uses: laputa-systems/buildlib/kache-restore@2da717c9157b9312f88972fd944c1f1f2a59d6af # v0.10.0
+        uses: laputa-systems/buildlib/kache-restore@v0.15.0
         with:
           target: native
       - name: Record runner and locale evidence
@@ -54,14 +54,14 @@ jobs:
       - run: cargo test --locked -- --test-threads=1
       - name: Upload PTY failure evidence
         if: ${{ failure() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ptytest-failures-${{ matrix.os }}
           path: |
             target/ptytest-failures
             target/ptytest-differential
           if-no-files-found: ignore
-      - uses: laputa-systems/buildlib/kache-save@2da717c9157b9312f88972fd944c1f1f2a59d6af # v0.10.0
+      - uses: laputa-systems/buildlib/kache-save@v0.15.0
         with:
           key: ${{ steps.repomod-kache.outputs.key }}
           cache-hit: ${{ steps.repomod-kache.outputs.cache-hit }}
@@ -75,17 +75,17 @@ jobs:
       matrix:
         os: [ubuntu-26.04-arm, xcode-27]
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       # rust-toolchain.toml pins the toolchain; this installs it.
       - run: rustup show active-toolchain
-      - uses: laputa-systems/buildlib/setup@2da717c9157b9312f88972fd944c1f1f2a59d6af # v0.10.0
+      - uses: laputa-systems/buildlib/setup@v0.15.0
         with:
           tools: kache
           lock: .github/tools.lock.json
       - id: repomod-kache
-        uses: laputa-systems/buildlib/kache-restore@2da717c9157b9312f88972fd944c1f1f2a59d6af # v0.10.0
+        uses: laputa-systems/buildlib/kache-restore@v0.15.0
         with:
           target: native
       - name: Record runner and locale evidence
@@ -97,12 +97,12 @@ jobs:
       - run: cargo test --locked differential_oracle_matches_canonical_terminal_corpus -- --test-threads=1
       - name: Upload differential disagreement evidence
         if: ${{ failure() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ptytest-differential-${{ matrix.os }}
           path: target/ptytest-differential
           if-no-files-found: ignore
-      - uses: laputa-systems/buildlib/kache-save@2da717c9157b9312f88972fd944c1f1f2a59d6af # v0.10.0
+      - uses: laputa-systems/buildlib/kache-save@v0.15.0
         with:
           key: ${{ steps.repomod-kache.outputs.key }}
           cache-hit: ${{ steps.repomod-kache.outputs.cache-hit }}
