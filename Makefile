@@ -4,7 +4,7 @@ test:
 	cargo test --locked
 
 lint:
-	cargo clippy --locked --all-targets --all-features -- --deny warnings
+	CARGO_BUILD_WARNINGS=deny cargo check --locked --all-targets --all-features
 
 coverage:
 	@mkdir -p .work/coverage

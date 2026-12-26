@@ -385,8 +385,7 @@ fn open_pty(size: Size) -> Result<(OwnedFd, OwnedFd)> {
         ws_ypixel: 0,
     };
     // libc declares the winsize parameter as `*const` on Linux but `*mut` on macOS;
-    // `&mut` compiles on both, so Linux clippy's unnecessary-mut lint is wrong here.
-    #[cfg_attr(target_os = "linux", allow(clippy::unnecessary_mut_passed))]
+    // `&mut` compiles on both.
     let opened = unsafe {
         libc::openpty(
             &mut master,

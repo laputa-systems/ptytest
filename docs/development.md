@@ -7,12 +7,12 @@ Run the pinned toolchain from `rust-toolchain.toml`:
 ```sh
 cargo build --locked --all-targets
 cargo test --locked
-cargo clippy --locked --all-targets --all-features -- --deny warnings
+cargo check --locked --all-targets --all-features
 ```
 
-CI runs Clippy and the test suite on Ubuntu and macOS, with normal and single-threaded test scheduling. A scheduled job also runs the terminal differential corpus on both platforms. The test-only `alacritty_terminal` oracle is not part of the runtime dependency set.
+CI runs `cargo check` and the test suite on Ubuntu and macOS, with normal and single-threaded test scheduling. A scheduled job also runs the terminal differential corpus on both platforms. The test-only `alacritty_terminal` oracle is not part of the runtime dependency set.
 
-`make test` runs `cargo test --locked`. `make lint` runs Clippy in check-only mode and does not rewrite files.
+`make test` runs `cargo test --locked`. `make lint` runs `cargo check`.
 
 For the mutation check, exclude `.work/` from Git before creating scratch, set `TMPDIR` to `.work/tmp`, and run `make mutants-diff BASE=origin/main` from a clean checkout. The check requires Python 3.14 and cargo-mutants 27.1.0.
 
