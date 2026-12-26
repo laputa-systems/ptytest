@@ -36,12 +36,12 @@ jobs:
           persist-credentials: false
       # rust-toolchain.toml pins the toolchain; this installs it.
       - run: rustup show active-toolchain
-      - uses: laputa-systems/buildlib/setup@v0.16.1
+      - uses: laputa-systems/buildlib/setup@v0.17.0
         with:
           tools: kache
           lock: .github/tools.lock.json
       - id: repomod-kache
-        uses: laputa-systems/buildlib/kache-restore@v0.16.1
+        uses: laputa-systems/buildlib/kache-restore@v0.17.0
         with:
           target: native
       - name: Record runner and locale evidence
@@ -61,7 +61,7 @@ jobs:
             target/ptytest-failures
             target/ptytest-differential
           if-no-files-found: ignore
-      - uses: laputa-systems/buildlib/kache-save@v0.16.1
+      - uses: laputa-systems/buildlib/kache-save@v0.17.0
         with:
           key: ${{ steps.repomod-kache.outputs.key }}
           cache-hit: ${{ steps.repomod-kache.outputs.cache-hit }}
@@ -80,12 +80,12 @@ jobs:
           persist-credentials: false
       # rust-toolchain.toml pins the toolchain; this installs it.
       - run: rustup show active-toolchain
-      - uses: laputa-systems/buildlib/setup@v0.16.1
+      - uses: laputa-systems/buildlib/setup@v0.17.0
         with:
           tools: kache
           lock: .github/tools.lock.json
       - id: repomod-kache
-        uses: laputa-systems/buildlib/kache-restore@v0.16.1
+        uses: laputa-systems/buildlib/kache-restore@v0.17.0
         with:
           target: native
       - name: Record runner and locale evidence
@@ -102,7 +102,7 @@ jobs:
           name: ptytest-differential-${{ matrix.os }}
           path: target/ptytest-differential
           if-no-files-found: ignore
-      - uses: laputa-systems/buildlib/kache-save@v0.16.1
+      - uses: laputa-systems/buildlib/kache-save@v0.17.0
         with:
           key: ${{ steps.repomod-kache.outputs.key }}
           cache-hit: ${{ steps.repomod-kache.outputs.cache-hit }}
