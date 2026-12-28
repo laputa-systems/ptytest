@@ -1,10 +1,14 @@
 .PHONY: test lint coverage publish
 
+# Builds use Forge when it is on PATH (the buildlib forge tool installs it),
+# and plain cargo otherwise.
+CARGO ?= $(if $(shell command -v forge 2>/dev/null),forge,cargo)
+
 test:
-	cargo test --locked
+	$(CARGO) test --locked
 
 lint:
-	CARGO_BUILD_WARNINGS=deny cargo check --locked --all-targets --all-features
+	CARGO_BUILD_WARNINGS=deny $(CARGO) check --locked --all-targets --all-features
 
 coverage:
 	@mkdir -p .work/coverage
