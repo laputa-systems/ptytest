@@ -1,0 +1,13 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/ptytest",
+    "id": "PTY-3"
+  },
+  "title": "Measure representative PTY workloads",
+  "priority": "P3",
+  "state": "open",
+  "problem": "No benchmark harness measures end-to-end latency, throughput, memory or attribution for real PTY journeys, so functional tests cannot detect performance regressions. Where: PTY spawn, output waits, terminal processing and failure replay.",
+  "recommendation": "Build representative completed-work workloads with correctness oracles, resource attribution and interleaved baseline comparisons; provide tiered preflight and selectors once a harness exists."
+}
