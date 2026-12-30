@@ -1,13 +1,1 @@
-{
-  "kind": "ticket",
-  "version": 2,
-  "ref": {
-    "repo": "laputa-systems/ptytest",
-    "id": "PTY-3"
-  },
-  "title": "Measure representative PTY workloads",
-  "priority": "P3",
-  "state": "open",
-  "problem": "No benchmark harness measures end-to-end latency, throughput, memory or attribution for real PTY journeys, so functional tests cannot detect performance regressions. Where: PTY spawn, output waits, terminal processing and failure replay.",
-  "recommendation": "Build representative completed-work workloads with correctness oracles, resource attribution and interleaved baseline comparisons; provide tiered preflight and selectors once a harness exists."
-}
+{"done_when":["Run representative spawn, wait, terminal-processing and failure-replay workloads with assertions on completed output and status. Show that injected incorrect output fails before timing. Record environment, sample counts, memory and interleaved baseline results under the benchmark procedure."],"kind":"ticket","priority":"P3","problem":"No benchmark harness measures end-to-end latency, throughput, memory or attribution for real PTY journeys, so functional tests cannot detect performance regressions. Where: PTY spawn, output waits, terminal processing and failure replay.","recommendation":"Build representative completed-work workloads with correctness oracles, resource attribution and interleaved baseline comparisons; provide tiered preflight and selectors once a harness exists.","ref":{"id":"PTY-3","repo":"laputa-systems/ptytest"},"scope":["src/io.rs","src/terminal.rs","src/replay.rs","tests","docs/development.md"],"state":"open","title":"Measure representative PTY workloads","version":2}
