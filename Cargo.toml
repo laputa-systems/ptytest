@@ -24,3 +24,8 @@ alacritty_terminal = "0.26.0"
 [[bin]]
 name = "ptytest-fixture"
 path = "tests/support/ptytest_fixture.rs"
+
+[[bin]]
+name = "ptytest-spawn-probe"
+path = "tests/support/spawn_probe.rs"
+test = false

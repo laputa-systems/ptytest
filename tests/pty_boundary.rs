@@ -1,7 +1,6 @@
 use ptytest::{CommandSpec, ExitStatus, Key, ProtocolProfile, PtyTest, Scenario, Size, TestEnv};
 use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
-use std::path::{Path, PathBuf};
-use std::sync::OnceLock;
+use std::path::Path;
 use std::time::Duration;
 
 mod support;
@@ -669,26 +668,7 @@ fn spawned_program_starts_with_default_sigpipe() {
 }
 
 fn spawn_probe() -> CommandSpec {
-    CommandSpec::new(compiled_spawn_probe())
-}
-
-fn compiled_spawn_probe() -> &'static Path {
-    static PROBE: OnceLock<PathBuf> = OnceLock::new();
-    PROBE.get_or_init(|| {
-        let mut binary = std::env::current_exe().expect("test executable path");
-        binary.pop();
-        binary.pop();
-        binary.push("ptytest-spawn-probe");
-        let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/support/spawn_probe.c");
-        let status = std::process::Command::new("cc")
-            .arg("-o")
-            .arg(&binary)
-            .arg(&source)
-            .status()
-            .expect("invoke cc for the spawn probe");
-        assert!(status.success(), "cc spawn probe exited {status}");
-        binary
-    })
+    CommandSpec::new(env!("CARGO_BIN_EXE_ptytest-spawn-probe"))
 }
 
 fn non_cloexec_pipe() -> (OwnedFd, OwnedFd) {
