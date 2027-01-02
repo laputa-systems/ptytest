@@ -40,7 +40,7 @@ def classify(path, status, config):
         return 'deleted production' if status == 'D' else 'production'
     if path.startswith('tests/'):
         return 'tests'
-    if path in {'.gitignore', 'Cargo.toml', 'Cargo.lock', 'rust-toolchain', 'rust-toolchain.toml', 'build.rs'} or path.startswith('.cargo/') or Path(path).name in {'Cargo.toml', 'Cargo.lock', 'build.rs'}:
+    if path in {'.gitignore', 'Cargo.toml', 'Cargo.lock', 'rust-toolchain', 'rust-toolchain.toml', 'build.rs'} or path.startswith(('.cargo/', 'sdk/')) or Path(path).name in {'Cargo.toml', 'Cargo.lock', 'build.rs'}:
         return 'build configuration'
     return 'unclassified'
 
